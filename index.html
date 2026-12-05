@@ -204,7 +204,7 @@ body.tracklock .lane .grip{display:flex}
 body.tracklock .lane canvas{touch-action:none}
 .lane .tag{position:absolute;left:8px;top:4px;font-size:12px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--panel);pointer-events:none;max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lane .tag.muted{color:var(--muted);text-decoration:line-through}
-.viewrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px 10px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.viewrow{display:grid;grid-template-columns:auto 1fr auto;gap:26px 10px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
 .viewrow #zoom,.viewrow #view{grid-column:2 / 4}
 .viewrow input[type=range]{width:100%;min-width:0}
 .viewrow .vzv{text-align:right;min-width:2.5em}
@@ -346,7 +346,7 @@ body.force2 .cols > .panel{margin-top:14px}
 <body>
 <div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>Mixdown</h1><span style="display:flex;gap:8px;align-items:center"><button id="installBtn" hidden>Install app</button></span></div>
-  <p class="ver">Version 59.4</p>
+  <p class="ver">Version 59.5</p>
   <div class="restorebox" id="restoreBox" hidden><b>Pick up where you left off?</b> <span id="restoreInfo"></span> <span class="hint" style="display:block;margin-top:4px">Auto-save turns back on once you choose.</span>
     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="primary small" id="restoreGo">Restore</button><button class="small" id="restoreNo">Start fresh</button></div></div>
   <div class="viewrow2"><div class="layoutseg" role="group" aria-label="Layout"><span>Layout</span><button type="button" data-v="one">1 column</button><button type="button" data-v="two">2 columns</button><button type="button" data-v="auto">Auto</button></div><div class="layoutseg sizeseg" role="group" aria-label="View size"><span>Size</span><button type="button" data-z="0.5">50%</button><button type="button" data-z="0.75">75%</button><button type="button" data-z="1">100%</button><button type="button" data-z="0">Auto</button></div></div>
@@ -443,6 +443,7 @@ body.force2 .cols > .panel{margin-top:14px}
     <p>Made by MLSS · built with Claude by Anthropic. MP4 and M4A export use <b>mp4-muxer</b> by Vanilagy (MIT License), and project and stem zips use <b>JSZip</b> (MIT License).</p>
     <h3>What's new</h3>
     <ul>
+      <li><b>Version 59.5:</b> <b>Zoom</b>, <b>View</b>, and <b>Wave size</b> now move only when you drag the circle itself, and they have more room between them, so zooming can no longer bump View and jump you to another spot. Nothing else changed.</li>
       <li><b>Version 59.4:</b> New in Cleanup: <b>T and D tamer</b>. In a close, quiet vocal, every T, D, and K can bite. This turns each one down only for the split second it hits (about 3–9 kHz), then lets go, so the rest of the voice keeps its clarity and air. Nothing else changed.</li>
       <li><b>Version 59.3:</b> Fixed: playback that scrambled, stuttered, or showed the playhead moving with no sound, getting worse the longer you worked. Each Play, playhead move, or restart (like after a solo change) built every track’s noise gate and chorus, phaser, or tremolo again, but the old ones never shut off, so they piled up in the background until your phone couldn’t keep up. Now everything made for a playback is shut down the moment it stops. Exports were never affected.</li>
       <li><b>Version 59.2:</b> Safety fix. Switching the processing order (or changing anything) while listening to the master could drop you onto the raw live mix, which on loud songs is far louder than the master and clips into a loud, garbled sound; the live preview could also reuse a different song's mastering level. Now: a safety limiter sits on everything Mixdown plays, so peaks are caught just under full scale instead of clipping; once a song is mastered, its live mix plays at the master's level, so nothing jumps up in volume when you switch away from the master; and the mastering level used by the preview belongs to the song it came from.</li>
@@ -621,9 +622,9 @@ body.force2 .cols > .panel{margin-top:14px}
     <div class="lanes" id="lanes"></div>
     <div class="empty" id="emptyMsg">Choose a song for Track 1 in Tracks above to get started.</div>
     <div class="viewrow">
-      <span>Zoom</span><input type="range" id="zoom" min="0" max="1" step="0.001" value="0" aria-label="Zoom">
-      <span>View</span><input type="range" id="view" min="0" max="1" step="0.001" value="0" aria-label="Scroll the view">
-      <span>Wave size</span><input type="range" id="vzoom" min="0" max="1" step="0.01" value="0" aria-label="Waveform size (only changes the picture, not the sound)">
+      <span>Zoom</span><input type="range" id="zoom" class="thumbonly" min="0" max="1" step="0.001" value="0" aria-label="Zoom">
+      <span>View</span><input type="range" id="view" class="thumbonly" min="0" max="1" step="0.001" value="0" aria-label="Scroll the view">
+      <span>Wave size</span><input type="range" id="vzoom" class="thumbonly" min="0" max="1" step="0.01" value="0" aria-label="Waveform size (only changes the picture, not the sound)">
       <span class="vzv" id="vzoomV">1×</span>
     </div>
     <div class="edits">
