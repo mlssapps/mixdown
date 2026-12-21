@@ -204,11 +204,34 @@ body.tracklock .lane .grip{display:flex}
 body.tracklock .lane canvas{touch-action:none}
 .lane .tag{position:absolute;left:8px;top:4px;font-size:12px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--panel);pointer-events:none;max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lane .tag.muted{color:var(--muted);text-decoration:line-through}
-.viewrow{display:grid;grid-template-columns:auto 1fr auto;gap:26px 10px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
-.viewrow #zoom,.viewrow #view{grid-column:2 / 4}
+.viewrow{display:grid;grid-template-columns:auto 1fr auto;gap:26px 10px;align-items:center;margin-top:20px;font-size:14px;color:var(--muted)}
+.viewrow #view{grid-column:2 / 4}
+.zrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.zrow .zl{font-weight:600;color:var(--ink)}
+.zrow .zv{margin-left:4px}
+.zrow .zb{min-width:31px;font-size:17px;line-height:1;padding-left:0;padding-right:0}
+.zrow #zoomAll{padding-left:7px;padding-right:7px}
+.zpct{display:inline-flex;align-items:center;gap:2px}
+.zpct input{width:46px;padding-left:4px;padding-right:4px;text-align:right;font-variant-numeric:tabular-nums}
+.waverow{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.nbtns{display:flex;gap:6px;flex-wrap:wrap}
+.nbtns button{min-width:56px;font-variant-numeric:tabular-nums}
+.zcol{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;width:64px}
+.zcol .zlab{font-weight:600;color:var(--ink)}
+.zcol .zend{font-size:12px}
+input[type=range].thumbonly.vert{writing-mode:vertical-lr;direction:rtl;width:34px;height:170px;margin:0}
+input[type=range].thumbonly.vert::-webkit-slider-runnable-track{width:6px;height:100%}
+input[type=range].thumbonly.vert::-webkit-slider-thumb{margin-top:0;margin-left:-11px}
+.zright{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.vzrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.vzrow input[type=range]{width:100%;min-width:0}
+.nudge{display:flex;flex-direction:column;gap:6px}
+.nudge .nbtns{display:flex;gap:6px;flex-wrap:wrap}
+.nudge .nbtns button{min-width:56px;font-variant-numeric:tabular-nums}
 .viewrow input[type=range]{width:100%;min-width:0}
 .viewrow .vzv{text-align:right;min-width:2.5em}
-.edits{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.edits{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.edits button.small{padding-left:6px;padding-right:6px}
 .insrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px}
 .insrow input{width:72px}
 .restorebox{border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--panel);font-size:15px}
@@ -219,6 +242,8 @@ body.tracklock .lane canvas{touch-action:none}
 .cliprow input{width:104px}
 .cliplabel{font-weight:600;width:100%}
 .empty{padding:22px 10px;text-align:center;color:var(--muted)}
+.emptyinl{flex:1 1 90px;min-width:0;font-size:13px;line-height:1.25;color:var(--muted)}
+.emptyinl[hidden]{display:none}
 
 /* tracks */
 .tracks{display:grid;gap:12px;align-items:start}
@@ -301,7 +326,7 @@ details.guide summary{cursor:pointer;font-weight:600}
 .guide h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:17px;margin:14px 0 4px}
 .guide p,.guide li{font-size:15px;max-width:68ch}
 .guide ul{padding-left:20px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;width:min(560px,92vw);background:var(--ink);color:var(--bg);padding:14px 44px 14px 18px;border-radius:14px;font-size:17px;line-height:1.4;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.35);border:2px solid var(--accent);cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;width:min(560px,92vw);background:var(--ink);color:var(--bg);padding:14px 44px 14px 18px;border-radius:14px;font-size:17px;line-height:1.4;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.35);border:2px solid var(--accent);cursor:pointer;pointer-events:none}
 #toast::after{content:"✕";position:absolute;right:14px;top:12px;font-size:16px;opacity:.7}
 @media (min-width:900px){ body:not(.force1) .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .cols > .panel{margin-top:14px} }
 body.force2 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
@@ -346,7 +371,7 @@ body.force2 .cols > .panel{margin-top:14px}
 <body>
 <div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>Mixdown</h1><span style="display:flex;gap:8px;align-items:center"><button id="installBtn" hidden>Install app</button></span></div>
-  <p class="ver">Version 59.5</p>
+  <p class="ver">Version 60</p>
   <div class="restorebox" id="restoreBox" hidden><b>Pick up where you left off?</b> <span id="restoreInfo"></span> <span class="hint" style="display:block;margin-top:4px">Auto-save turns back on once you choose.</span>
     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="primary small" id="restoreGo">Restore</button><button class="small" id="restoreNo">Start fresh</button></div></div>
   <div class="viewrow2"><div class="layoutseg" role="group" aria-label="Layout"><span>Layout</span><button type="button" data-v="one">1 column</button><button type="button" data-v="two">2 columns</button><button type="button" data-v="auto">Auto</button></div><div class="layoutseg sizeseg" role="group" aria-label="View size"><span>Size</span><button type="button" data-z="0.5">50%</button><button type="button" data-z="0.75">75%</button><button type="button" data-z="1">100%</button><button type="button" data-z="0">Auto</button></div></div>
@@ -434,6 +459,7 @@ body.force2 .cols > .panel{margin-top:14px}
       <li><b>Recipes:</b> in the finished song, open Settings summary and tap <b>Save as recipe</b> (settings only, no audio). In the next song, tap <b>Apply a recipe</b> → <b>Use it</b>. Tracks are matched by name (so “0 Lead Vocals” matches “Lead Vocals”); pick a match for any that don't line up, or Skip. Choose what to copy; Find it for me cuts are off by default. <b>Undo the recipe</b> puts everything back.</li>
       <li>Volume, pan, and gain sliders move only when you drag the circle itself, so scrolling past can't bump them. Double-tap a slider to reset it. Tap any slider's number to type an exact value, or reset it. While you drag, the number also shows just above your finger. Volumes snap to 0 dB as you pass it.</li>
       <li>The player stays at the bottom of the screen. Waveforms are scaled to fit each track so quiet recordings are easy to see; <b>Wave size</b> enlarges them further. Neither changes the sound.</li>
+      <li>Right under the tracks: <b>Zoom</b> shows how far in you are, as a percent (100% is the whole song, 200% is half of it). Type a number, or tap <b>+</b> and <b>−</b> to double or halve it. Whatever you're working on (your selection, or else the playhead) stays where it is on screen while you zoom. <b>View ◀ ▶</b> slides half a screen per tap, so it's finer the more you're zoomed in. Hold any of these buttons to keep going. <b>All</b> zooms out to the whole song. The <b>−0.1 s</b>, <b>+0.1 s</b>, <b>−0.01</b>, and <b>+0.01</b> buttons nudge the playhead. Typing a time, choosing exact times, or typing a clip's <b>Starts at</b> brings that spot onto the screen right away.</li>
       <li><b>Insert silence</b> (with the edit buttons) pushes everything after the playhead later on every track. A selected clip's <b>Starts at</b> and <b>Ends at</b> take minutes and seconds (1:15.2) or plain seconds; an earlier end trims the clip.</li>
       <li>Your audio never leaves your device. Your current session saves itself on this device as you work; if the app closes or refreshes, it offers to <b>Restore</b> it next time. Use <b>Save project</b> for copies you want to keep or move.</li>
       <li>Open the app in Chrome or Safari, not inside Instagram or Facebook, or choosing files may not work.</li>
@@ -443,6 +469,7 @@ body.force2 .cols > .panel{margin-top:14px}
     <p>Made by MLSS · built with Claude by Anthropic. MP4 and M4A export use <b>mp4-muxer</b> by Vanilagy (MIT License), and project and stem zips use <b>JSZip</b> (MIT License).</p>
     <h3>What's new</h3>
     <ul>
+      <li><b>Version 60:</b> Fixed: taps on the tracks getting stuck. The message that pops up after an edit (like <b>Trim to selection</b>) sat on top of the tracks for several seconds and swallowed taps; now taps go straight through it (and close it). Each track takes the tap first thing, before anything else can go wrong, and if a tap lands on a track but doesn't reach it, Mixdown redraws the tracks and makes that one active on its own. If something does break, a one-line message says what. <b>Zoom</b> and <b>View</b> are buttons now, right under the tracks: Zoom as a percent you can type, with <b>+</b> and <b>−</b>, and it holds your selection or playhead still; <b>View ◀ ▶</b> moves half a screen per tap; <b>All</b> shows the whole song. Typed times jump the view there right away. New <b>±0.1 s</b> and <b>±0.01 s</b> playhead buttons beside Wave size. Edit buttons regrouped into four rows. The “Choose a song” note sits beside Loop.</li>
       <li><b>Version 59.5:</b> <b>Zoom</b>, <b>View</b>, and <b>Wave size</b> now move only when you drag the circle itself, and they have more room between them, so zooming can no longer bump View and jump you to another spot. Nothing else changed.</li>
       <li><b>Version 59.4:</b> New in Cleanup: <b>T and D tamer</b>. In a close, quiet vocal, every T, D, and K can bite. This turns each one down only for the split second it hits (about 3–9 kHz), then lets go, so the rest of the voice keeps its clarity and air. Nothing else changed.</li>
       <li><b>Version 59.3:</b> Fixed: playback that scrambled, stuttered, or showed the playhead moving with no sound, getting worse the longer you worked. Each Play, playhead move, or restart (like after a solo change) built every track’s noise gate and chorus, phaser, or tremolo again, but the old ones never shut off, so they piled up in the background until your phone couldn’t keep up. Now everything made for a playback is shut down the moment it stops. Exports were never affected.</li>
@@ -604,6 +631,7 @@ body.force2 .cols > .panel{margin-top:14px}
         <button id="modeMove">Move</button>
       </div>
       <button class="icon" id="loop" aria-label="Loop the selection" aria-pressed="false" title="Loop the selection"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 4l3 3-3 3M4 11V9a2 2 0 0 1 2-2h14M7 20l-3-3 3-3M20 13v2a2 2 0 0 1-2 2H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="margin-left:6px">Loop</span></button>
+      <span class="emptyinl" id="emptyMsg">Choose a song for Track 1 in Tracks above to get started.</span>
       <button class="icon" id="trackLock" aria-pressed="true" title="Edit: swipes on the tracks select or move. Scroll: swipes on the tracks scroll the page.">Swipe on tracks: Edit</button>
       <button class="icon" id="selTimes" aria-expanded="false">Exact times &#9662;</button>
       <button class="icon" id="marksBtn" type="button" hidden>Hide all marks</button>
@@ -620,27 +648,45 @@ body.force2 .cols > .panel{margin-top:14px}
     <canvas class="ruler" id="ruler" aria-label="Timeline ruler. Tap to move the playhead."></canvas>
     <div class="laneshow" id="laneShow" hidden></div>
     <div class="lanes" id="lanes"></div>
-    <div class="empty" id="emptyMsg">Choose a song for Track 1 in Tracks above to get started.</div>
-    <div class="viewrow">
-      <span>Zoom</span><input type="range" id="zoom" class="thumbonly" min="0" max="1" step="0.001" value="0" aria-label="Zoom">
-      <span>View</span><input type="range" id="view" class="thumbonly" min="0" max="1" step="0.001" value="0" aria-label="Scroll the view">
-      <span>Wave size</span><input type="range" id="vzoom" class="thumbonly" min="0" max="1" step="0.01" value="0" aria-label="Waveform size (only changes the picture, not the sound)">
-      <span class="vzv" id="vzoomV">1×</span>
+    <div class="zrow">
+      <span class="zl">Zoom</span>
+      <span class="zpct"><input type="text" id="zoomPct" inputmode="numeric" autocomplete="off" aria-label="Zoom percent: 100 shows the whole song" value="100"><span>%</span></span>
+      <button class="small zb" type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button class="small zb" type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <span class="zl zv">View</span>
+      <button class="small zb" type="button" id="viewL" aria-label="View earlier">◀</button>
+      <button class="small zb" type="button" id="viewR" aria-label="View later">▶</button>
+      <button class="small" type="button" id="zoomAll">All</button>
+      <input type="range" id="zoom" min="0" max="1" step="any" value="0" hidden>
+      <input type="range" id="view" min="0" max="1" step="0.0001" value="0" hidden>
+    </div>
+    <div class="waverow">
+      <div class="vzrow"><span>Wave size</span><input type="range" id="vzoom" class="thumbonly" min="0" max="1" step="0.01" value="0" aria-label="Waveform size (only changes the picture, not the sound)"><span class="vzv" id="vzoomV">1×</span></div>
+      <div class="nbtns" aria-label="Move the playhead">
+        <button class="small" type="button" data-nudge="-0.1">−0.1 s</button>
+        <button class="small" type="button" data-nudge="0.1">+0.1 s</button>
+        <button class="small" type="button" data-nudge="-0.01">−0.01</button>
+        <button class="small" type="button" data-nudge="0.01">+0.01</button>
+      </div>
     </div>
     <div class="edits">
       <button class="small" id="splitBtn">Split at playhead</button>
       <button class="small" id="cutBtn">Cut</button>
       <button class="small" id="copyBtn">Copy</button>
-      <button class="small" id="pasteBtn">Paste at playhead</button>
       <button class="small" id="dupBtn">Duplicate</button>
     </div>
     <div class="edits">
+      <button class="small" id="pasteBtn">Paste at playhead</button>
       <button class="small" id="delSel">Delete and close gap</button>
-      <button class="small" id="silSel">Silence</button>
+    </div>
+    <div class="edits">
       <button class="small" id="trimSel">Trim to selection</button>
       <button class="small" id="clearSel">Clear selection</button>
-      <button class="small" id="insSil">Insert silence</button>
       <button class="small" id="endHere">End song here</button>
+    </div>
+    <div class="edits">
+      <button class="small" id="silSel">Silence</button>
+      <button class="small" id="insSil">Insert silence</button>
       <button class="small undoBtn" id="undo">Undo</button>
       <button class="small redoBtn" id="redo">Redo</button>
     </div>
@@ -1128,8 +1174,8 @@ const whenTxt=ms=>{ const d=new Date(ms), now=new Date(), t=d.toLocaleTimeString
   return d.toLocaleDateString([],{month:'short',day:'numeric'})+(d.getFullYear()!==now.getFullYear()?', '+d.getFullYear():'')+', '+t; };   // always date and time
 function updateUndoUI(){
   const u=undoStack[undoStack.length-1], r=redoStack[redoStack.length-1];
-  document.querySelectorAll('.undoBtn').forEach(b=>{ b.disabled=!u; b.textContent=u?'Undo: '+u.label:'Undo'; b.title=b.textContent; });
-  document.querySelectorAll('.redoBtn').forEach(b=>{ b.disabled=!r; b.textContent=r?'Redo: '+r.label:'Redo'; b.title=b.textContent; });
+  document.querySelectorAll('.undoBtn').forEach(b=>{ b.disabled=!u; const full=u?'Undo: '+u.label:'Undo'; b.textContent=(b.id==='undo')?'Undo':full; b.title=full; });
+  document.querySelectorAll('.redoBtn').forEach(b=>{ b.disabled=!r; const full=r?'Redo: '+r.label:'Redo'; b.textContent=(b.id==='redo')?'Redo':full; b.title=full; });
   const ub=$('undoBig'); if(ub){ ub.disabled=!u; ub.title=u?'Undo: '+u.label:'Nothing to undo'; ub.setAttribute('aria-label',ub.title); }
   const rb=$('redoBig'); if(rb){ rb.disabled=!r; rb.title=r?'Redo: '+r.label:'Nothing to redo'; rb.setAttribute('aria-label',rb.title); }
   if(typeof renderHistory==='function') renderHistory();
@@ -1204,7 +1250,7 @@ let pps=50, viewStart=0, playhead=0, sel=null, mode='select';
 // the view runs a few seconds past the last clip, so the end of a song is easy to reach (export still ends with the music)
 const viewLen = () => { const L=projectLen(), w=$('ruler').clientWidth||300; return L+Math.max(3, L*0.06, 96*L/Math.max(120,w-96)); };
 function minPps(){ const w=$('ruler').clientWidth||300; const L=Math.max(viewLen(),10); return w/L; }
-function setZoomFromSlider(){ const z=+$('zoom').value, lo=minPps(), hi=400; pps = lo*Math.pow(hi/lo,z); clampView(); drawAll(); }
+function setZoomFromSlider(){ const z=+$('zoom').value, lo=minPps(), hi=400; pps = lo*Math.pow(hi/lo,z); clampView(); drawAll(); if(typeof showZoomPct==='function') showZoomPct(); }
 function visDur(){ return ($('ruler').clientWidth||300)/pps; }
 function clampView(){
   const maxStart=Math.max(0,viewLen()-visDur());
@@ -1218,8 +1264,46 @@ $('vzoom').oninput=e=>{ vzoom=Math.pow(8,+e.target.value); if(vzoom<1.05){ vzoom
 // fit to the loud parts, not to one stray click: the 99.5th percentile of the waveform's peaks
 function peakOf(P){ if(P._pk==null){ const n=P.mx.length, step=Math.max(1,Math.floor(n/20000)), v=[]; for(let i=0;i<n;i+=step){ const a=Math.max(P.mx[i],-P.mn[i]); if(a>1e-5) v.push(a); } v.sort((a,b)=>a-b); P._pk=v.length?v[Math.min(v.length-1,Math.floor(v.length*0.995))]:0; } return P._pk; }
 function trackFit(t){ let m=0; for(const c of t.clips) m=Math.max(m,peakOf(c.peaks)); return 0.92/Math.max(m,0.003); }
-$('zoom').oninput=()=>{ const c=viewStart+visDur()/2; setZoomFromSlider(); viewStart=c-visDur()/2; clampView(); drawAll(); };
-$('view').oninput=()=>{ const maxStart=Math.max(0,viewLen()-visDur()); viewStart=+$('view').value*maxStart; drawAll(); };
+// Version 60: zooming holds still the spot you're working on. The selection on the active track (or else the playhead)
+// stays where it is on screen; if it's off screen, the middle of the view stays put.
+function zoomAnchor(){ const t=activeTrack(), vd=visDur();
+  if(sel && t && sel.id===t.id && Math.abs(sel.b-sel.a)>0.001){ const m=(sel.a+sel.b)/2; if(m>=viewStart && m<=viewStart+vd) return m; }
+  if(playhead>=viewStart && playhead<=viewStart+vd) return playhead;
+  return viewStart+vd/2; }
+$('zoom').oninput=()=>{ const a=zoomAnchor(), f=(a-viewStart)/visDur(); setZoomFromSlider(); viewStart=a-f*visDur(); clampView(); drawAll(); };
+// Version 60: Zoom is a percent (100% = the whole song) with + and − buttons; View moves half a screen per tap.
+function zoomMaxPct(){ return 400/minPps()*100; }
+function zoomPct(){ return pps/minPps()*100; }
+function showZoomPct(){ const el=$('zoomPct'); if(el && document.activeElement!==el) el.value=String(Math.round(zoomPct())); }
+function setZoomPct(p){ const lo=minPps(), hi=400, mx=zoomMaxPct(); p=Math.max(100,Math.min(mx,p));
+  const a=zoomAnchor(), f=(a-viewStart)/visDur();
+  $('zoom').value = hi>lo ? Math.log(p/100)/Math.log(hi/lo) : 0;
+  setZoomFromSlider(); viewStart=a-f*visDur(); clampView(); drawAll(); showZoomPct(); }
+function holdRepeat(btn,fn){ let t1=0,t2=0; const stop=()=>{ clearTimeout(t1); clearInterval(t2); };
+  btn.addEventListener('pointerdown',e=>{ e.preventDefault(); stop(); fn(); t1=setTimeout(()=>{ t2=setInterval(fn,130); },450); });
+  ['pointerup','pointercancel','pointerleave'].forEach(k=>btn.addEventListener(k,stop));
+  btn.addEventListener('click',e=>{ if(e.detail===0) fn(); }); }
+holdRepeat($('zoomIn'),()=>setZoomPct(zoomPct()*2));
+holdRepeat($('zoomOut'),()=>setZoomPct(zoomPct()/2));
+holdRepeat($('viewL'),()=>{ viewStart-=visDur()/2; clampView(); drawAll(); });
+holdRepeat($('viewR'),()=>{ viewStart+=visDur()/2; clampView(); drawAll(); });
+$('zoomAll').onclick=()=>{ $('zoom').value=0; setZoomFromSlider(); viewStart=0; clampView(); drawAll(); showZoomPct(); };
+$('zoomPct').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6); });
+const zoomTyped=()=>{ const v=parseInt($('zoomPct').value,10); if(isFinite(v)&&v>0) setZoomPct(v); else showZoomPct(); };
+$('zoomPct').addEventListener('change',zoomTyped);
+$('zoomPct').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('zoomPct').blur(); } });
+$('zoomPct').addEventListener('focus',e=>{ try{ e.target.select(); }catch(err){} });
+// Version 60: View gets finer the more you zoom in. While you drag, a full sweep of the slider moves at most about
+// 20 screens of the song; when you let go, the circle settles where you actually are.
+const VD={on:false, v0:0, s0:0, k:1};
+function viewFine(){ const maxStart=Math.max(0,viewLen()-visDur()); return maxStart>0 ? Math.min(1, 20*visDur()/maxStart) : 1; }
+$('view').addEventListener('pointerdown',()=>{ VD.on=true; VD.v0=+$('view').value; VD.s0=viewStart; VD.k=viewFine(); });
+const viewDone=()=>{ if(!VD.on) return; VD.on=false; clampView(); };
+$('view').addEventListener('change',viewDone); document.addEventListener('pointerup',viewDone,true); document.addEventListener('pointercancel',viewDone,true);
+$('view').oninput=()=>{ const maxStart=Math.max(0,viewLen()-visDur());
+  if(VD.on && VD.k<1){ viewStart=Math.min(Math.max(0,VD.s0+(+$('view').value-VD.v0)*maxStart*VD.k),maxStart); }
+  else viewStart=+$('view').value*maxStart;
+  drawAll(); };
 
 function fitCanvas(c){
   const dpr=window.devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight;
@@ -1418,12 +1502,30 @@ function renderLaneShow(){
   });
   box.appendChild(menu);
 }
-function setActive(id){ activeId=id; if(document.getElementById('laneShow')) setTimeout(renderLaneShow,0); if(window.updateRecTarget && $('micOn') && !$('micOn').hidden) updateRecTarget(); document.querySelectorAll('.lane').forEach(l=>l.classList.toggle('active',+l.dataset.id===id)); document.querySelectorAll('.track').forEach(p=>p.classList.toggle('active',+p.dataset.id===id)); updateSelInfo(); }
+function setActive(id){ activeId=id;
+  document.querySelectorAll('.lane').forEach(l=>l.classList.toggle('active',+l.dataset.id===id)); document.querySelectorAll('.track').forEach(p=>p.classList.toggle('active',+p.dataset.id===id));
+  if(document.getElementById('laneShow')) setTimeout(renderLaneShow,0);
+  try{ if(window.updateRecTarget && $('micOn') && !$('micOn').hidden) updateRecTarget(); updateSelInfo(); }catch(e){ snag(e); } }
+// Version 60 safety net for taps on the tracks. If a tap lands on a track but never reaches it (something on top,
+// or the track drawing went stale), Mixdown redraws the tracks and makes that track active, the same thing hiding
+// a track used to fix by hand. If something actually breaks, a one-line message says what, so it can be fixed.
+const LT={handled:false, id:null};
+function snag(e){ try{ console.error(e); toast('Mixdown hit a snag on that tap ('+(e&&e.message||e)+'). Tap again. If it keeps happening, screenshot this for Claude.'); }catch(x){} }
+function laneUnder(x,y){ for(const l of document.querySelectorAll('.lane')){ const r=l.getBoundingClientRect(); if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom) return l; } return null; }
+document.addEventListener('pointerdown',e=>{
+  const tb=$('toast'); if(tb && !tb.hidden){ const r=tb.getBoundingClientRect(); if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){ tb.hidden=true; clearTimeout(toastT); } }
+  LT.handled=false; const l=(e.target.closest&&e.target.closest('.grip'))?null:laneUnder(e.clientX,e.clientY); LT.id=l?+l.dataset.id:null; },true);
+document.addEventListener('pointerup',()=>{ const id=LT.id; LT.id=null; if(id==null || LT.handled) return;
+  if(!tracks.some(t=>t.id===id && !t.hidden)) return;
+  try{ renderLanes(); setActive(id); }catch(e){ snag(e); } },true);
 function attachLane(el,t){
   const c=el.querySelector('canvas'); let down=null;
   const timeAt=e=>{ const r=c.getBoundingClientRect(); return viewStart+(e.clientX-r.left)/pps; };
   c.addEventListener('pointerdown',e=>{
-    c.setPointerCapture(e.pointerId); setActive(t.id);
+    LT.handled=true;
+    // Version 60: make this track active first, so nothing that goes wrong later in the tap can leave it stuck
+    setActive(t.id);
+    try{ c.setPointerCapture(e.pointerId); }catch(err){}
     const tm=timeAt(e);
     down={x:e.clientX, t0:tm, moved:false, clip:null, off:0, track:t, pushed:false};
     if(mode==='move'){ const cl=clipAt(t,tm); activeClipId=cl?cl.id:null; if(cl){ down.clip=cl; down.off=cl.offset; } drawAll(); }
@@ -1451,6 +1553,7 @@ function attachLane(el,t){
     down=null; drawAll();
   };
   c.addEventListener('pointerup',up);
+  c.addEventListener('lostpointercapture',()=>{ if(down) up(); });
   // the browser took over the touch to scroll the page: do nothing
   c.addEventListener('pointercancel',()=>{ if(down && down.pushed){ const u=undoStack.pop(); if(u) restore(u.snap); updateUndoUI(); } down=null; drawAll(); });
 }
@@ -1560,7 +1663,7 @@ function renderTrackPanels(){
     q('.tmute').onclick=()=>{ pushUndo(`${t.name} mute ${t.mute?'off':'on'}`); t.mute=!t.mute; liveUpdateAll(); syncTrackPanel(t); renderLanes(); };
     q('.tsolo').onclick=()=>{ pushUndo(`${t.name} solo ${t.solo?'off':'on'}`); t.solo=!t.solo; liveUpdateAll(); syncTrackPanel(t); };
     q('.tshow').onclick=()=>{ t.hidden=!t.hidden; syncTrackPanel(t); renderLanes(); };
-    p.addEventListener('pointerdown',()=>setActive(t.id));
+    p.addEventListener('pointerdown',()=>{ try{ setActive(t.id); }catch(e){ snag(e); } }); p.addEventListener('click',()=>{ if(activeId!==t.id){ try{ setActive(t.id); }catch(e){ snag(e); } } });
     syncTrackPanel(t);
   });
   $('addTrack').disabled = $('addTone').disabled = tracks.length>=MAXTRACKS;
@@ -1930,7 +2033,7 @@ $('splitBtn').onclick=()=>{
 $('clearSel').onclick=()=>{ sel=null; drawAll(); };
 document.querySelectorAll('.undoBtn').forEach(b=>b.onclick=doUndo);
 document.querySelectorAll('.redoBtn').forEach(b=>b.onclick=doRedo);
-$('clipStart').onchange=e=>{ const ac=findClip(activeClipId); if(!ac) return; const v=parseTime(e.target.value); if(!isFinite(v)){ drawAll(); return; } pushUndo('Clip start'); ac.c.offset=Math.max(0,v); restartIfPlaying(); drawAll(); };
+$('clipStart').onchange=e=>{ const ac=findClip(activeClipId); if(!ac) return; const v=parseTime(e.target.value); if(!isFinite(v)){ drawAll(); return; } pushUndo('Clip start'); ac.c.offset=Math.max(0,v); reveal(ac.c.offset); restartIfPlaying(); drawAll(); };
 // pushes everything after the playhead later on every track, so they all stay lined up
 function insertSilence(d){ const at=playhead;
   pushUndo(`Insert ${d} s of silence at ${fmt(at)}`);
@@ -2358,19 +2461,21 @@ function endEntry(s){ if(!s) return;
 function stopSources(){ if(session) session.forEach(endEntry); session=null; }
 function pause(){ if(recording){ stopRecording(); return; } playTicket++; if(playing){ playhead=curTime(); } stopSources(); playing=false; $('play').textContent='Play'; drawAll(); drawSpec(); }
 function curTime(){ return playing ? startAt + Math.max(0, actx.currentTime-startCtxTime) : playhead; }
+function reveal(t){ const vd=visDur(); if(t<viewStart+vd*0.05 || t>viewStart+vd*0.95){ viewStart=t-vd/2; clampView(); } }
 function seek(t){ if(recording) return; playhead=Math.max(0,Math.min(t,projectLen())); if(playing){ stopSources(); playing=false; play(); } else drawAll(); }
 function restartIfPlaying(){ if(playing){ playhead=curTime(); stopSources(); playing=false; play(); } }
 function liveUpdate(t){ if(!session) return; const s=session.find(x=>x.t===t); if(!s||!s.vol) return; s.vol.gain.value = audible(t)?dbToGain(t.gainDb):0; if(s.pan) s.pan.pan.value=t.pan; }
 function liveUpdateAll(){ tracks.forEach(liveUpdate); }
 $('play').onclick=()=> recording ? stopRecording() : (playing ? pause() : play());
 let loopOn=false;
-const jump=t=>{ const v=Math.max(0,Math.min(t,projectLen())); if(playing) seek(v); else { playhead=v; const vd=visDur(); if(playhead<viewStart||playhead>viewStart+vd){ viewStart=playhead-vd*0.1; clampView(); } drawAll(); } };
+const jump=t=>{ const v=Math.max(0,Math.min(t,projectLen())); reveal(v); if(playing) seek(v); else { playhead=v; drawAll(); } };
 $('toStart').onclick=()=>{ jump(0); viewStart=0; clampView(); drawAll(); };
 $('toEnd').onclick=()=>{ if(playing) pause(); jump(projectLen()); };
 $('back10').onclick=()=>jump(curTime()-10);
 $('back5').onclick=()=>jump(curTime()-1);
 $('fwd5').onclick=()=>jump(curTime()+1);
 $('fwd10').onclick=()=>jump(curTime()+10);
+document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>jump(Math.round((curTime()+(+b.dataset.nudge))*1000)/1000));
 $('loop').onclick=()=>{ loopOn=!loopOn; $('loop').classList.toggle('on',loopOn); $('loop').setAttribute('aria-pressed',String(loopOn)); if(loopOn && !(sel&&Math.abs(sel.b-sel.a)>0.05)) toast('Select a section to loop it.'); };
 let staleCheckAt=0;
 function tick(){
@@ -2452,7 +2557,7 @@ $('selGo').onclick=()=>{ const t=activeTrack(); if(!t){ toast('Tap a track first
   const a=parseMasked($('selA').value,longTimes()), b=parseMasked($('selB').value,longTimes());
   if(!isFinite(a)||!isFinite(b)){ toast('Type both a start and an end.'); return; }
   const A=Math.max(0,Math.min(a,b)), B=Math.min(projectLen(),Math.max(a,b)); if(B-A<0.001){ toast('The end has to come after the start.'); return; }
-  sel={id:t.id,a:A,b:B}; if(!playing){ playhead=A; } const vd=visDur(); if(A<viewStart||B>viewStart+vd){ viewStart=A-vd*0.1; clampView(); }
+  sel={id:t.id,a:A,b:B}; if(!playing){ playhead=A; } { const vd=visDur(); if(B-A<vd*0.9){ if(A<viewStart||B>viewStart+vd){ viewStart=(A+B)/2-vd/2; clampView(); } } else reveal(A); }
   drawAll(); toast(`Selected ${fmt3(A)} to ${fmt3(B)} on ${t.name}.`); };
 // the spectrum is only worth computing when someone can see it
 function specVisible(){ const c=$('spec'), p=c.closest('.panel'); if(p && p.classList.contains('collapsed')) return false; const r=c.getBoundingClientRect(); return r.width>0 && r.bottom>0 && r.top<innerHeight; }
