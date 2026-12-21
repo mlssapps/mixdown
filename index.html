@@ -243,7 +243,9 @@ input[type=range].thumbonly.vert::-webkit-slider-thumb{margin-top:0;margin-left:
 .cliplabel{font-weight:600;width:100%}
 .empty{padding:22px 10px;text-align:center;color:var(--muted)}
 .emptyinl{flex:1 1 90px;min-width:0;font-size:13px;line-height:1.25;color:var(--muted)}
-.emptyinl[hidden]{display:none}
+.emptyinl[hidden],.emptytop[hidden]{display:none}
+.emptytop{margin:0 0 6px}
+#ruler{margin-top:8px}
 
 /* tracks */
 .tracks{display:grid;gap:12px;align-items:start}
@@ -625,13 +627,14 @@ body.force2 .cols > .panel{margin-top:14px}
 
   <div class="timeline" data-sec="timeline">
     <h2>Timeline and editing</h2>
+    <p class="hint emptytop" id="emptyMsg">Choose a song for Track 1 in Tracks above to get started.</p>
+    <p class="hint selinfo" id="selInfo"></p>
     <div class="tbar">
       <div class="seg" role="group" aria-label="Edit mode">
         <button id="modeSel" class="on">Select</button>
         <button id="modeMove">Move</button>
       </div>
       <button class="icon" id="loop" aria-label="Loop the selection" aria-pressed="false" title="Loop the selection"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 4l3 3-3 3M4 11V9a2 2 0 0 1 2-2h14M7 20l-3-3 3-3M20 13v2a2 2 0 0 1-2 2H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="margin-left:6px">Loop</span></button>
-      <span class="emptyinl" id="emptyMsg">Choose a song for Track 1 in Tracks above to get started.</span>
       <button class="icon" id="trackLock" aria-pressed="true" title="Edit: swipes on the tracks select or move. Scroll: swipes on the tracks scroll the page.">Swipe on tracks: Edit</button>
       <button class="icon" id="selTimes" aria-expanded="false">Exact times &#9662;</button>
       <button class="icon" id="marksBtn" type="button" hidden>Hide all marks</button>
@@ -644,7 +647,6 @@ body.force2 .cols > .panel{margin-top:14px}
       <button class="small primary" id="selGo" type="button">Select</button>
       <span class="hint" style="margin:0;width:100%">Type only the numbers: 31425 becomes 3:14.250. Selects that stretch on <b id="selOn">the active track</b>. Tap a lane to change it.</span>
     </div>
-    <p class="hint selinfo" id="selInfo"></p>
     <canvas class="ruler" id="ruler" aria-label="Timeline ruler. Tap to move the playhead."></canvas>
     <div class="laneshow" id="laneShow" hidden></div>
     <div class="lanes" id="lanes"></div>
