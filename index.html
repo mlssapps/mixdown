@@ -126,6 +126,8 @@ input.tmask{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 /* with the Mic on chip showing (or on a very narrow screen), Undo and Redo shrink to just their arrows */
 .transport .trow2:has(#micChip:not([hidden])) .ulab{display:none}
 @media (max-width:385px){ .transport .ulab{display:none} }
+.transport.tight .ulab{display:none}
+.transport .recbtn{white-space:nowrap}
 .histlist{list-style:none;margin:0;padding:0}
 .histlist li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .histlist li .hw{color:var(--muted);font-size:13px;white-space:nowrap;min-width:96px}
@@ -398,7 +400,7 @@ body.force2 .cols > .panel{margin-top:14px}
       <li><b>Duplicate</b> places a copy right after the selection, or right after the selected clip.</li>
       <li><b>Delete and close gap</b> removes it and slides everything after it left. <b>Silence</b> mutes it in place. <b>Trim to selection</b> keeps only the selected part of that track.</li>
     </ul>
-    <p><b>Split at playhead</b> cuts the clip under the playhead into two clips. In <b>Move</b> mode, tap a clip to select it, then drag it sideways to move it. To put it on another track, pick the track in the selected clip's <b>Track</b> menu under the edit buttons, where you can also type its exact start time. <b>Swipe on tracks</b> (next to Loop) decides what touches on the tracks do: <b>Edit</b> (the default) makes selecting and moving reliable, including dragging a clip up or down onto another track; to scroll the page, swipe on the striped strip at the right edge of the tracks. <b>Scroll</b> lets up-and-down swipes anywhere over the tracks scroll the page. Tap a track's name under Tracks to open or close its settings, use <b>Shown/Hidden</b> to choose which tracks appear in the player (hidden tracks still play), and <b>Undo</b>/<b>Redo</b> name exactly what they change.</p>
+    <p><b>Split at playhead</b> cuts the clip under the playhead into two clips. In <b>Move</b> mode, tap a clip to select it, then drag it sideways to move it. To put it on another track, pick the track in the selected clip's <b>Track</b> menu under the edit buttons, where you can also type its exact start time. <b>Edit: Swipe on tracks</b> (next to Loop) decides what touches on the tracks do. Orange means on (the default): selecting and moving are reliable, including dragging a clip up or down onto another track; to scroll the page, swipe on the striped strip at the right edge of the tracks. Dark means off: up-and-down swipes anywhere over the tracks scroll the page. Tap a track's name under Tracks to open or close its settings, use <b>Shown/Hidden</b> to choose which tracks appear in the player (hidden tracks still play), and <b>Undo</b>/<b>Redo</b> name exactly what they change.</p>
     <p><b>Clip fades and blends:</b> select a clip in Move mode and set its <b>Fade in</b> and <b>Fade out</b> (seconds) under the edit buttons. To join it to the next clip on the same track, open <b>Blend into next clip</b>. Pick a style: <b>Both blend</b> (the ending fades out while the next part fades in), <b>Fade out</b> (the next part comes in at full), <b>Fade in</b> (the ending plays out at full), or <b>Dip</b> (fade out, a moment of silence, then fade in). Type the fade-out and fade-in lengths separately (0.03 or 30ms for a splice, a few seconds for a slow swell), and set the <b>Curve</b> from sharp to wave-like. The picture shows the two volume curves as you change them. Then tap <b>Blend into next clip</b>.</p>
     <h3>Exact times</h3>
     <p>Tap the time in the player to type where the playhead should go. Type only the numbers: 31425 becomes 3:14.250. Tap <b>Exact times</b> next to Select and Move to type a selection's start and end the same way, or set either one from the playhead, then tap <b>Select</b>.</p>
@@ -471,7 +473,7 @@ body.force2 .cols > .panel{margin-top:14px}
     <p>Made by MLSS · built with Claude by Anthropic. MP4 and M4A export use <b>mp4-muxer</b> by Vanilagy (MIT License), and project and stem zips use <b>JSZip</b> (MIT License).</p>
     <h3>What's new</h3>
     <ul>
-      <li><b>Version 60:</b> Fixed: taps on the tracks getting stuck. The message that pops up after an edit (like <b>Trim to selection</b>) sat on top of the tracks for several seconds and swallowed taps; now taps go straight through it (and close it). Each track takes the tap first thing, before anything else can go wrong, and if a tap lands on a track but doesn't reach it, Mixdown redraws the tracks and makes that one active on its own. If something does break, a one-line message says what. <b>Zoom</b> and <b>View</b> are buttons now, right under the tracks: Zoom as a percent you can type, with <b>+</b> and <b>−</b>, and it holds your selection or playhead still; <b>View ◀ ▶</b> moves half a screen per tap; <b>All</b> shows the whole song. Typed times jump the view there right away. New <b>±0.1 s</b> and <b>±0.01 s</b> playhead buttons beside Wave size. Edit buttons regrouped into four rows. The “Choose a song” note sits beside Loop.</li>
+      <li><b>Version 60:</b> Fixed: taps on the tracks getting stuck. The message that pops up after an edit (like <b>Trim to selection</b>) sat on top of the tracks for several seconds and swallowed taps; now taps go straight through it (and close it). Each track takes the tap first thing, before anything else can go wrong, and if a tap lands on a track but doesn't reach it, Mixdown redraws the tracks and makes that one active on its own. If something does break, a one-line message says what. <b>Zoom</b> and <b>View</b> are buttons now, right under the tracks: Zoom as a percent you can type, with <b>+</b> and <b>−</b>, and it holds your selection or playhead still; <b>View ◀ ▶</b> moves half a screen per tap; <b>All</b> shows the whole song. Typed times jump the view there right away. New <b>±0.1 s</b> and <b>±0.01 s</b> playhead buttons. <b>Wave size</b> now goes from 1× to 10× in whole, evenly spaced steps. The swipe switch is now one button, <b>Edit: Swipe on tracks</b>: orange means on (swipes select or move), dark means off (swipes scroll the page). When the bottom bar is crowded, Undo and Redo show just their arrows so the clock stays readable. Edit buttons regrouped into four rows. The “Choose a song” note sits beside Loop.</li>
       <li><b>Version 59.5:</b> <b>Zoom</b>, <b>View</b>, and <b>Wave size</b> now move only when you drag the circle itself, and they have more room between them, so zooming can no longer bump View and jump you to another spot. Nothing else changed.</li>
       <li><b>Version 59.4:</b> New in Cleanup: <b>T and D tamer</b>. In a close, quiet vocal, every T, D, and K can bite. This turns each one down only for the split second it hits (about 3–9 kHz), then lets go, so the rest of the voice keeps its clarity and air. Nothing else changed.</li>
       <li><b>Version 59.3:</b> Fixed: playback that scrambled, stuttered, or showed the playhead moving with no sound, getting worse the longer you worked. Each Play, playhead move, or restart (like after a solo change) built every track’s noise gate and chorus, phaser, or tremolo again, but the old ones never shut off, so they piled up in the background until your phone couldn’t keep up. Now everything made for a playback is shut down the moment it stops. Exports were never affected.</li>
@@ -635,7 +637,7 @@ body.force2 .cols > .panel{margin-top:14px}
         <button id="modeMove">Move</button>
       </div>
       <button class="icon" id="loop" aria-label="Loop the selection" aria-pressed="false" title="Loop the selection"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 4l3 3-3 3M4 11V9a2 2 0 0 1 2-2h14M7 20l-3-3 3-3M20 13v2a2 2 0 0 1-2 2H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="margin-left:6px">Loop</span></button>
-      <button class="icon" id="trackLock" aria-pressed="true" title="Edit: swipes on the tracks select or move. Scroll: swipes on the tracks scroll the page.">Swipe on tracks: Edit</button>
+      <button class="icon" id="trackLock" aria-pressed="true" title="On (orange): swipes on the tracks select or move. Off: swipes on the tracks scroll the page.">Edit: Swipe on tracks</button>
       <button class="icon" id="selTimes" aria-expanded="false">Exact times &#9662;</button>
       <button class="icon" id="marksBtn" type="button" hidden>Hide all marks</button>
     </div>
@@ -663,7 +665,7 @@ body.force2 .cols > .panel{margin-top:14px}
       <input type="range" id="view" min="0" max="1" step="0.0001" value="0" hidden>
     </div>
     <div class="waverow">
-      <div class="vzrow"><span>Wave size</span><input type="range" id="vzoom" class="thumbonly" min="0" max="1" step="0.01" value="0" aria-label="Waveform size (only changes the picture, not the sound)"><span class="vzv" id="vzoomV">1×</span></div>
+      <div class="vzrow"><span>Wave size</span><input type="range" id="vzoom" class="thumbonly" min="1" max="10" step="1" value="1" aria-label="Waveform size (only changes the picture, not the sound)"><span class="vzv" id="vzoomV">1×</span></div>
       <div class="nbtns" aria-label="Move the playhead">
         <button class="small" type="button" data-nudge="-0.1">−0.1 s</button>
         <button class="small" type="button" data-nudge="0.1">+0.1 s</button>
@@ -1259,9 +1261,10 @@ function clampView(){
   viewStart=Math.min(Math.max(0,viewStart),maxStart);
   $('view').value = maxStart>0 ? viewStart/maxStart : 0;
 }
-let vzoom=1; try{ vzoom=Math.max(1,Math.min(8,+localStorage.getItem('mixdown-vzoom')||1)); }catch(e){}
-$('vzoom').value=Math.log(vzoom)/Math.log(8); $('vzoomV').textContent=vzoom.toFixed(1).replace(/\.0$/,'')+'×';
-$('vzoom').oninput=e=>{ vzoom=Math.pow(8,+e.target.value); if(vzoom<1.05){ vzoom=1; } $('vzoomV').textContent=vzoom.toFixed(1).replace(/\.0$/,'')+'×'; try{ localStorage.setItem('mixdown-vzoom',String(vzoom)); }catch(err){} drawAll(); };
+let vzoom=1; try{ vzoom=Math.round(Math.max(1,Math.min(10,+localStorage.getItem('mixdown-vzoom')||1))); }catch(e){}
+// Version 60: Wave size in whole steps, 1× to 10×, evenly spaced
+$('vzoom').value=vzoom; $('vzoomV').textContent=vzoom+'×';
+$('vzoom').oninput=e=>{ vzoom=Math.round(+e.target.value)||1; $('vzoomV').textContent=vzoom+'×'; try{ localStorage.setItem('mixdown-vzoom',String(vzoom)); }catch(err){} drawAll(); };
 // each track's waveform is scaled to its own loudest point, so quiet recordings fill the lane (picture only)
 // fit to the loud parts, not to one stray click: the 99.5th percentile of the waveform's peaks
 function peakOf(P){ if(P._pk==null){ const n=P.mx.length, step=Math.max(1,Math.floor(n/20000)), v=[]; for(let i=0;i<n;i+=step){ const a=Math.max(P.mx[i],-P.mn[i]); if(a>1e-5) v.push(a); } v.sort((a,b)=>a-b); P._pk=v.length?v[Math.min(v.length-1,Math.floor(v.length*0.995))]:0; } return P._pk; }
@@ -4404,8 +4407,8 @@ document.querySelectorAll('.helpBtn').forEach(b=>b.onclick=()=>{ const box=$('he
   const moved=box.previousElementSibling!==b; b.after(box); if(box.hidden||moved){ helpState.target = b.dataset.from==='eq' ? eqTarget : clTarget; box.hidden=false; renderHelp(); } else box.hidden=true; });
 // ---------- track lock: tracks capture every touch (reliable selecting) or let swipes scroll the page ----------
 let trackLock=true; try{ const v=localStorage.getItem('mixdown-tracklock'); if(v!==null) trackLock=v==='1'; }catch(e){}
-function applyTrackLock(){ document.body.classList.toggle('tracklock',trackLock); const b=$('trackLock'); b.textContent='Swipe on tracks: '+(trackLock?'Edit':'Scroll'); b.classList.toggle('on',trackLock); b.setAttribute('aria-pressed',String(trackLock)); }
-$('trackLock').onclick=()=>{ trackLock=!trackLock; applyTrackLock(); try{ localStorage.setItem('mixdown-tracklock',trackLock?'1':'0'); }catch(e){} toast(trackLock?'Edit: drag on the tracks to select or move. To scroll, swipe on the striped strip at the right edge of the tracks.':'Scroll: swiping up or down over the tracks scrolls the page.'); };
+function applyTrackLock(){ document.body.classList.toggle('tracklock',trackLock); const b=$('trackLock'); b.textContent='Edit: Swipe on tracks'; b.classList.toggle('on',trackLock); b.setAttribute('aria-pressed',String(trackLock)); }
+$('trackLock').onclick=()=>{ trackLock=!trackLock; applyTrackLock(); try{ localStorage.setItem('mixdown-tracklock',trackLock?'1':'0'); }catch(e){} toast(trackLock?'Edit: Swipe on tracks is ON. Drag on the tracks to select or move. To scroll, swipe on the striped strip at the right edge of the tracks.':'Edit: Swipe on tracks is OFF. Swiping up or down over the tracks scrolls the page.'); };
 applyTrackLock();
 
 // ---------- layout ----------
@@ -4426,6 +4429,12 @@ window.addEventListener('appinstalled',()=>{ $('installBtn').hidden=true; });
 tracks.push(newTrack()); tracks.push(newTrack()); activeId=tracks[0].id;
 renderAll(); renderBands(); setEditing(false); syncLatency(); syncLoop(); applyLayout(layoutPref); setZoomFromSlider(); drawSpec();
 window.addEventListener('resize',()=>{ setZoomFromSlider(); drawSpec(); });
+// Version 60: if the bottom bar is too crowded (big text), Undo and Redo show just their arrows so the clock stays readable
+function fitTransport(){ const bar=$('transportBar'), ck=$('clock'), ub=$('undoBig'); if(!bar||!ck||!ub) return;
+  bar.classList.remove('tight'); const a=ck.getBoundingClientRect(), b=ub.getBoundingClientRect(), r=$('recBtn').getBoundingClientRect();
+  if(a.right+4>b.left || r.height>48) bar.classList.add('tight'); }
+try{ new ResizeObserver(fitTransport).observe($('transportBar')); }catch(e){}
+window.addEventListener('resize',fitTransport); setTimeout(fitTransport,300);
 if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{ renderAll(); drawSpec(); });
 
 // ---------- view size (phones): lay the page out wider and let the phone scale it down ----------
