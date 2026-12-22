@@ -247,6 +247,12 @@ input[type=range].thumbonly.vert::-webkit-slider-thumb{margin-top:0;margin-left:
 .emptyinl{flex:1 1 90px;min-width:0;font-size:13px;line-height:1.25;color:var(--muted)}
 .emptyinl[hidden],.emptytop[hidden]{display:none}
 .emptytop{margin:0 0 6px}
+.colnums{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.colnums #vHex{width:92px}
+.colnums #vR,.colnums #vG,.colnums #vB{width:52px;text-align:right}
+.tshiftrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:var(--muted)}
+.tshiftrow input{width:54px;text-align:right}
+#selInfo.hassel{color:color-mix(in srgb, var(--ink) 75%, var(--muted))}
 #ruler{margin-top:8px}
 
 /* tracks */
@@ -375,7 +381,7 @@ body.force2 .cols > .panel{margin-top:14px}
 <body>
 <div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>Mixdown</h1><span style="display:flex;gap:8px;align-items:center"><button id="installBtn" hidden>Install app</button></span></div>
-  <p class="ver">Version 60</p>
+  <p class="ver">Version 60.1</p>
   <div class="restorebox" id="restoreBox" hidden><b>Pick up where you left off?</b> <span id="restoreInfo"></span> <span class="hint" style="display:block;margin-top:4px">Auto-save turns back on once you choose.</span>
     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="primary small" id="restoreGo">Restore</button><button class="small" id="restoreNo">Start fresh</button></div></div>
   <div class="viewrow2"><div class="layoutseg" role="group" aria-label="Layout"><span>Layout</span><button type="button" data-v="one">1 column</button><button type="button" data-v="two">2 columns</button><button type="button" data-v="auto">Auto</button></div><div class="layoutseg sizeseg" role="group" aria-label="View size"><span>Size</span><button type="button" data-z="0.5">50%</button><button type="button" data-z="0.75">75%</button><button type="button" data-z="1">100%</button><button type="button" data-z="0">Auto</button></div></div>
@@ -473,6 +479,7 @@ body.force2 .cols > .panel{margin-top:14px}
     <p>Made by MLSS · built with Claude by Anthropic. MP4 and M4A export use <b>mp4-muxer</b> by Vanilagy (MIT License), and project and stem zips use <b>JSZip</b> (MIT License).</p>
     <h3>What's new</h3>
     <ul>
+      <li><b>Version 60.1:</b> <b>Export just part of the song</b> (in Export): type a start and end, or use your selection, for teaser clips as audio or video, with a short fade at each end. <b>Shift whole track</b> (in each track's settings) moves all its clips earlier or later by the seconds you type, without moving the other tracks. A selected clip now has its own <b>Fade curve</b>, from Sharp to Wave. Video backgrounds add <b>Green screen</b> and <b>Blue screen</b> for keying in a video editor. <b>Visual color</b> takes a typed hex code or R, G, B numbers. Fixed: the empty pop-up that sometimes appeared (it came from clearing the “Getting ready…” note). Saving a project now warns you when the phone looks low on space, and opening an incomplete project file says so plainly. The “Selected …” line brightens while something is selected.</li>
       <li><b>Version 60:</b> Fixed: taps on the tracks getting stuck. The message that pops up after an edit (like <b>Trim to selection</b>) sat on top of the tracks for several seconds and swallowed taps; now taps go straight through it (and close it). Each track takes the tap first thing, before anything else can go wrong, and if a tap lands on a track but doesn't reach it, Mixdown redraws the tracks and makes that one active on its own. If something does break, a one-line message says what. <b>Zoom</b> and <b>View</b> are buttons now, right under the tracks: Zoom as a percent you can type, with <b>+</b> and <b>−</b>, and it holds your selection or playhead still; <b>View ◀ ▶</b> moves half a screen per tap; <b>All</b> shows the whole song. Typed times jump the view there right away. New <b>±0.1 s</b> and <b>±0.01 s</b> playhead buttons. <b>Wave size</b> now goes from 1× to 10× in whole, evenly spaced steps. The swipe switch is now one button, <b>Edit: Swipe on tracks</b>: orange means on (swipes select or move), dark means off (swipes scroll the page). When the bottom bar is crowded, Undo and Redo show just their arrows so the clock stays readable. Edit buttons regrouped into four rows. The “Choose a song” note sits beside Loop.</li>
       <li><b>Version 59.5:</b> <b>Zoom</b>, <b>View</b>, and <b>Wave size</b> now move only when you drag the circle itself, and they have more room between them, so zooming can no longer bump View and jump you to another spot. Nothing else changed.</li>
       <li><b>Version 59.4:</b> New in Cleanup: <b>T and D tamer</b>. In a close, quiet vocal, every T, D, and K can bite. This turns each one down only for the split second it hits (about 3–9 kHz), then lets go, so the rest of the voice keeps its clarity and air. Nothing else changed.</li>
@@ -707,6 +714,7 @@ body.force2 .cols > .panel{margin-top:14px}
       <button class="small" id="clipDel">Remove clip</button>
       <label class="inl">Fade in <input type="number" id="clipFi" min="0" max="60" step="0.1" inputmode="decimal"> s</label>
       <label class="inl">Fade out <input type="number" id="clipFo" min="0" max="60" step="0.1" inputmode="decimal"> s</label>
+      <div class="field" style="width:100%;margin:4px 0 0"><label for="clipFc">Fade curve <span class="val" id="clipFcV"></span></label><input type="range" id="clipFc" class="thumbonly" style="width:100%" min="0" max="1" step="0.05" aria-label="Fade curve: sharp to wave"></div>
       <details class="blendbox" id="clipBlendBox" style="width:100%"><summary style="cursor:pointer;font-weight:600">Blend into next clip</summary>
         <div class="blend" id="clipBlend"></div>
         <button class="small primary" id="clipXf" style="margin-top:8px">Blend into next clip</button>
@@ -859,6 +867,16 @@ body.force2 .cols > .panel{margin-top:14px}
         <input type="range" id="master" class="thumbonly" min="-24" max="12" step="0.1" value="0">
       </div>
       <div id="exportOnly">
+      <label class="check"><input type="checkbox" id="partOn"> Export just part of the song</label>
+      <div id="partBox" hidden>
+        <div class="selrow" style="margin:4px 0 6px">
+          <label class="inl">Start <input type="text" class="tmask" id="partA" inputmode="numeric" autocomplete="off" placeholder="0:00.000"></label>
+          <label class="inl">End <input type="text" class="tmask" id="partB" inputmode="numeric" autocomplete="off" placeholder="0:00.000"></label>
+          <button class="small" type="button" id="partSel">Use the selection</button>
+          <label class="inl">Fades <input type="number" id="partFade" min="0" max="5" step="0.1" value="0.5" inputmode="decimal"> s</label>
+        </div>
+        <p class="hint" style="margin-top:0">For teasers: only this stretch goes into the file (audio or video), with a short fade at each end. Type only the numbers: 3125 becomes 0:31.25. Repeat and the silent-end trim are skipped for a part.</p>
+      </div>
       <label class="check"><input type="checkbox" id="endTrim" checked> Trim the silent end</label>
       <div class="field" style="margin-top:6px"><label for="endAdd">Then add silence (seconds)</label><input type="number" id="endAdd" min="0" max="10" step="0.1" value="0" inputmode="decimal"></div>
       <p class="hint" style="margin-top:0">Echo and reverb get extra room at the end, which can leave seconds of near-silence. <b>Trim the silent end</b> cuts the file 0.1 s after the last sound you could hear (quieter than −72 dB), with a soft fade. <b>Then add silence</b> puts exactly that many seconds after it, for the pause before the next song (0 = none). Not used when Repeat or Blend the joins is on.</p>
@@ -893,7 +911,7 @@ body.force2 .cols > .panel{margin-top:14px}
         </div>
         <div class="field">
           <label for="vBg">Background</label>
-          <select id="vBg"><option value="site">Website indigo (with glows)</option><option value="midnight">Midnight blue</option><option value="black">Black</option></select>
+          <select id="vBg"><option value="site">Website indigo (with glows)</option><option value="midnight">Midnight blue</option><option value="black">Black</option><option value="green">Green screen</option><option value="blue">Blue screen</option></select>
         </div>
       </div>
       <div id="vVisRow" hidden>
@@ -906,9 +924,13 @@ body.force2 .cols > .panel{margin-top:14px}
         </div>
         <p class="hint" style="margin:4px 0 0">"Stacked in track colors" shows how much each track adds to every part of the spectrum, in that track's color, building up to the full mix. "EQ screen" looks like the live EQ display: the whole mix as a shaded area, with a glowing line for each track in its color.</p>
       <label class="check" style="margin-top:8px"><input type="checkbox" id="vSong"> Whole-song waveform with a progress marker</label>
-        <div class="field" style="margin-top:8px;max-width:220px">
+        <div class="field" style="margin-top:8px">
           <label for="vColor">Visual color</label>
           <input type="color" id="vColor" value="#F2A541">
+          <div class="colnums"><label class="inl">Hex <input type="text" id="vHex" autocomplete="off" spellcheck="false" maxlength="7" aria-label="Color as a hex code"></label>
+            <label class="inl">R <input type="text" id="vR" inputmode="numeric" maxlength="3" aria-label="Red, 0 to 255"></label>
+            <label class="inl">G <input type="text" id="vG" inputmode="numeric" maxlength="3" aria-label="Green, 0 to 255"></label>
+            <label class="inl">B <input type="text" id="vB" inputmode="numeric" maxlength="3" aria-label="Blue, 0 to 255"></label></div>
         </div>
       </div>
       <div class="row">
@@ -1052,8 +1074,9 @@ function attachTimeMask(inp, isLong){
   inp.addEventListener('focus',()=>{ inp._manual=false; setTimeout(()=>{ try{ inp.select(); }catch(e){} },0); });
 }
 let toastT=null;
-function toast(m){ const el=$('toast'); el.textContent=m; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true, Math.max(7000, 70*String(m).length)); }
-function status(m, quiet){ $('status').textContent=m; if(!quiet) toast(m); }
+function toast(m){ if(m==null || !String(m).trim()) return;   // Version 60.1: never show an empty pop-up
+  const el=$('toast'); el.textContent=m; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true, Math.max(7000, 70*String(m).length)); }
+function status(m, quiet){ $('status').textContent=m; if(!quiet && m) toast(m); }
 $('toast').addEventListener('click',()=>{ $('toast').hidden=true; clearTimeout(toastT); });
 
 // ---------- slider numbers: tap to type, and a bubble above your finger while dragging ----------
@@ -1451,8 +1474,10 @@ function updateSelInfo(){
   $('clipRow').hidden=!ac;
   if(ac){ $('clipLabel').textContent=`Selected clip: ${ac.c.name} on ${ac.t.name}, ${fmt(clipLen(ac.c))} long`; if(document.activeElement!==$('clipStart')) $('clipStart').value=mmss2(ac.c.offset); if(document.activeElement!==$('clipEnd')) $('clipEnd').value=mmss2(clipEnd(ac.c));
     if(document.activeElement!==$('clipFi')) $('clipFi').value=(ac.c.fi||0).toFixed(1); if(document.activeElement!==$('clipFo')) $('clipFo').value=(ac.c.fo||0).toFixed(1);
+    if(document.activeElement!==$('clipFc')){ $('clipFc').value=ac.c.fc||0; $('clipFcV').textContent=curveName(ac.c.fc||0); }
     const cs=$('clipTrack'); if(document.activeElement!==cs){ cs.innerHTML=tracks.map(t=>`<option value="${t.id}"></option>`).join(''); [...cs.options].forEach((o,i)=>o.textContent=tracks[i].name); cs.value=String(ac.t.id); } }
   if(has && !$('selRow').hidden){ if(document.activeElement!==$('selA')) $('selA').value=fmt3(Math.min(sel.a,sel.b)); if(document.activeElement!==$('selB')) $('selB').value=fmt3(Math.max(sel.a,sel.b)); }
+  $('selInfo').classList.toggle('hassel',!!has);
   $('selInfo').textContent = has ? `Selected ${fmt3(Math.min(sel.a,sel.b))} to ${fmt3(Math.max(sel.a,sel.b))} (${(Math.abs(sel.b-sel.a)).toFixed(3)} s) on ${t.name}.` :
     (t ? `Active track: ${t.name}. ${mode==='select'?'Drag across its waveform to select, or tap to move the playhead.':'Tap a clip to select it, then drag it sideways. Use its Track menu below to move it to another track.'}` : '');
 }
@@ -1630,6 +1655,8 @@ function trackBodyHTML(t){
     <div class="field"><label>Fade in <button type="button" class="val vreset tfiV" title="Tap to reset"></button></label><input type="range" class="tfi" min="0" max="15" step="0.1"></div>
     <div class="field"><label>Fade out <button type="button" class="val vreset tfoV" title="Tap to reset"></button></label><input type="range" class="tfo" min="0" max="15" step="0.1"></div>
   </div>
+  <div class="tshiftrow"><span>Shift whole track</span><input type="text" class="tshiftAmt" inputmode="decimal" autocomplete="off" value="0.5" aria-label="Seconds to shift"><span>s</span>
+    <button type="button" class="small tshiftE">Earlier</button><button type="button" class="small tshiftL">Later</button></div>
   <details class="fxbox"><summary>Effects <span class="fxcount"></span></summary><div class="fxlist"></div></details>`;
 }
 function renderTrackPanels(){
@@ -1668,6 +1695,15 @@ function renderTrackPanels(){
     q('.tmute').onclick=()=>{ pushUndo(`${t.name} mute ${t.mute?'off':'on'}`); t.mute=!t.mute; liveUpdateAll(); syncTrackPanel(t); renderLanes(); };
     q('.tsolo').onclick=()=>{ pushUndo(`${t.name} solo ${t.solo?'off':'on'}`); t.solo=!t.solo; liveUpdateAll(); syncTrackPanel(t); };
     q('.tshow').onclick=()=>{ t.hidden=!t.hidden; syncTrackPanel(t); renderLanes(); };
+    // Version 60.1: move every clip on this track earlier or later by the typed seconds; other tracks stay put
+    const shift=dir=>{ if(!t.clips.length){ toast('This track has no audio to shift.'); return; }
+      const raw=String(q('.tshiftAmt').value||'').trim().replace(',','.'); let amt=parseTime(raw); if(!isFinite(amt)||amt<=0){ toast('Type how many seconds to shift, like 0.5 or 2.'); return; }
+      const first=Math.min(...t.clips.map(c=>c.offset)); let d=dir*amt, capped=false; if(first+d<0){ d=-first; capped=true; }
+      if(Math.abs(d)<1e-6){ toast(`${t.name} already starts at 0:00, so it can't go any earlier.`); return; }
+      pushUndo(`Shift ${t.name} ${d<0?'earlier':'later'}`); t.clips.forEach(c=>c.offset=Math.max(0,c.offset+d));
+      restartIfPlaying(); renderShowRow(); drawAll();
+      toast(`Moved ${t.name} ${Math.abs(d).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')} s ${d<0?'earlier':'later'}`+(capped?' (as far as it can go: it now starts at 0:00).':'.')); };
+    if(q('.tshiftE')){ q('.tshiftE').onclick=()=>shift(-1); q('.tshiftL').onclick=()=>shift(1); }
     p.addEventListener('pointerdown',()=>{ try{ setActive(t.id); }catch(e){ snag(e); } }); p.addEventListener('click',()=>{ if(activeId!==t.id){ try{ setActive(t.id); }catch(e){ snag(e); } } });
     syncTrackPanel(t);
   });
@@ -2068,6 +2104,12 @@ $('clipTrack').onchange=e=>{ const ac=findClip(activeClipId), to=tracks.find(t=>
 const clipFadeSet=(key,el)=>{ const ac=findClip(activeClipId); if(!ac) return; pushUndo('Clip fade'); ac.c[key]=Math.max(0,Math.min(clipLen(ac.c),parseFloat(String(el.value).replace(',','.'))||0)); restartIfPlaying(); drawAll(); };
 $('clipFi').onchange=e=>clipFadeSet('fi',e.target);
 $('clipFo').onchange=e=>clipFadeSet('fo',e.target);
+// Version 60.1: the curve of this clip's own fades, from Sharp (classic) to Wave (eases in and out gently)
+const curveName=v=> v<0.05?'Sharp': v>0.95?'Wave': v<0.5?'Mostly sharp':'Mostly wave';
+let fcPushed=false;
+$('clipFc').addEventListener('pointerdown',()=>{ fcPushed=false; });
+$('clipFc').oninput=e=>{ const ac=findClip(activeClipId); if(!ac) return; if(!fcPushed){ pushUndo('Clip fade curve'); fcPushed=true; } ac.c.fc=+e.target.value; $('clipFcV').textContent=curveName(ac.c.fc); drawAll(); };
+$('clipFc').onchange=()=>{ fcPushed=false; restartIfPlaying(); };
 // ---------- blends: how an ending flows into what comes next (clips, and loop repeats in Export) ----------
 // style: 'both' (fade out while the next fades in), 'out' (next comes in at full), 'in' (ending plays out at full),
 // 'dip' (fade out, silence, fade in). out/in = fade lengths in seconds; gap = silence for a dip; curve 0 sharp .. 1 wave.
@@ -3438,7 +3480,7 @@ function fft(re,im){ const n=re.length;
 // the EQ row grows with the layout: bigger when the art is smaller, behind, or gone
 const visWeight=k=>k==='eqview'?({above:2.2, small:3.4, behind:4.4, big:4.4}[($('vLayout')||{}).value]||2.2):1;
 // video backgrounds: your website's midnight indigo (with soft violet and gold glows), midnight blue, or black
-const VBG={site:['#11111F','#1B1A2E','#29294A'], midnight:['#0E1430','#141B3D','#1B2350'], black:['#000000','#000000','#000000']};
+const VBG={site:['#11111F','#1B1A2E','#29294A'], midnight:['#0E1430','#141B3D','#1B2350'], black:['#000000','#000000','#000000'], green:['#00B140','#00B140','#00B140'], blue:['#0047BB','#0047BB','#0047BB']};
 function paintVideoBg(g,W,H){ const m=($('vBg')||{}).value||'site', c=VBG[m]||VBG.site, gr=g.createLinearGradient(0,0,0,H);
   gr.addColorStop(0,c[0]); gr.addColorStop(0.55,c[1]); gr.addColorStop(1,c[2]); g.fillStyle=gr; g.fillRect(0,0,W,H);
   if(m==='site'){ let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }, sc=Math.max(W,H)/1920;
@@ -3730,8 +3772,10 @@ $('exportWav').onclick=async()=>{
       let peak=0; for(let c=0;c<2;c++){ const d=out.getChannelData(c); for(let i=0;i<d.length;i++){ const a=Math.abs(d[i]); if(a>peak) peak=a; } }
       note=peak>1?` Peak ${(20*Math.log10(peak)).toFixed(1)} dB: the mix clips. Turn on mastering or lower the master volume.`:` Peak ${(20*Math.log10(peak||1e-9)).toFixed(1)} dB.`;
     }
-    const lp=loopSettings();
-    if(!lp.on) out=applyEnding(out);
+    const part=partRange();
+    if(part){ prog(0.88,'Cutting out your part…'); await sleep(); out=cutPart(out,part); }
+    const lp=part?{on:false}:loopSettings();
+    if(!lp.on && !part) out=applyEnding(out);
     if(lp.on){ prog(0.85,'Building the loop…'); await sleep(); try{ out=loopify(out,lp,$('mOn').checked?Math.pow(10,mSettings().ceil/20):1); }catch(err){ throw new Error('toolong'); } }
     const v=tagValues(), fmt=$('fmt').value; let blob;
     if(fmt==='wav'){ prog(0.95,'Writing the file…'); await sleep(); blob=encodeWav(out,bits,v); }
@@ -3741,16 +3785,43 @@ $('exportWav').onclick=async()=>{
       if($('vBars').checked && ['stems','eqview'].includes($('vBarStyle').value)){
         if(!lastStems || lastStems.sig!==mixSignature(sr)){ prog(0.5,'Measuring each track for the colors…'); await sleep(); await renderMix(sr,{stems:true}); }
         stems=lastStems;
+        if(stems && part){ const a=Math.round(part.a*stems.sr), b=Math.round(part.b*stems.sr); stems={...stems, list:stems.list.map(st=>({...st, mono:st.mono.subarray(a,b)}))}; }
       }
       prog(0.6,'Making the video… Keep Mixdown on screen until it finishes.'); blob=await makeVideo(out,v,prog,stems);
     }
-    const tail=(lp.on?(lp.fill?`-${Math.round(lp.fill/60)}min`:lp.reps>1?`-x${lp.reps}`:'-loop'):'')+(fmt==='wav'?'.wav':fmt==='m4a'?'.m4a':'.mp4');
+    const tail=(part?`-part-${fmtTag(part.a)}-${fmtTag(part.b)}`:'')+(lp.on?(lp.fill?`-${Math.round(lp.fill/60)}min`:lp.reps>1?`-x${lp.reps}`:'-loop'):'')+(fmt==='wav'?'.wav':fmt==='m4a'?'.m4a':'.mp4');
     lastExport={blob, tail};
     await saveBlob(exportBase()+tail, blob);
     status('Ready.'+note+' Tap Save below.', true);
-  }catch(e){ const m=e&&e.message; status(m==='silent'?'The mix is silent, so there’s nothing to export.': m==='noaac'?'This device can’t make AAC audio. Export WAV instead.': m==='toolong'?'That length is too much for this device’s memory. Try a shorter total length, 44.1 kHz, or M4A.': m==='noavc'?'This device can’t make H.264 video. Export WAV or M4A instead.':'Exporting failed on this device. Try 44.1 kHz or a shorter song.'); }
+  }catch(e){ const m=e&&e.message; status(m==='silent'?'The mix is silent, so there’s nothing to export.': m==='noaac'?'This device can’t make AAC audio. Export WAV instead.': m==='partmissing'?'Type a start and an end for the part (or tap Use the selection).': m==='partshort'?'The part needs to be at least half a second long.': m==='toolong'?'That length is too much for this device’s memory. Try a shorter total length, 44.1 kHz, or M4A.': m==='noavc'?'This device can’t make H.264 video. Export WAV or M4A instead.':'Exporting failed on this device. Try 44.1 kHz or a shorter song.'); }
   setProg($('progress'),null); $('exportWav').disabled=false; keepAwake(false);
 };
+// Version 60.1: Visual color as a hex code or R, G, B numbers, kept in step with the color picker
+(function(){ const pick=$('vColor'), hx=$('vHex'), R=$('vR'), G=$('vG'), B=$('vB'); if(!pick||!hx) return; let last='';
+  const show=()=>{ const v=pick.value.toUpperCase(); last=pick.value; const n=parseInt(v.slice(1),16);
+    if(document.activeElement!==hx) hx.value=v; [[R,16],[G,8],[B,0]].forEach(([el,sh])=>{ if(document.activeElement!==el) el.value=String((n>>sh)&255); }); };
+  const setCol=v=>{ pick.value=v; pick.dispatchEvent(new Event('input',{bubbles:true})); pick.dispatchEvent(new Event('change',{bubbles:true})); show(); };
+  pick.addEventListener('input',show); pick.addEventListener('change',show);
+  hx.addEventListener('change',()=>{ let v=hx.value.trim().replace(/^#?/,'#'); if(/^#[0-9a-f]{3}$/i.test(v)) v='#'+v.slice(1).split('').map(c=>c+c).join('');
+    if(/^#[0-9a-f]{6}$/i.test(v)) setCol(v.toLowerCase()); else { toast('Type a hex code like #6FA8FF.'); show(); } });
+  [R,G,B].forEach(el=>{ el.addEventListener('input',()=>{ el.value=el.value.replace(/[^0-9]/g,'').slice(0,3); });
+    el.addEventListener('change',()=>{ const c=[R,G,B].map(x=>Math.max(0,Math.min(255,parseInt(x.value,10)||0))); setCol('#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')); }); });
+  [hx,R,G,B].forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); el.blur(); } }));
+  show(); setInterval(()=>{ if(pick.value!==last) show(); },800); })();
+// Version 60.1: export just part of the song
+attachTimeMask($('partA'),longTimes); attachTimeMask($('partB'),longTimes);
+$('partOn').onchange=()=>{ $('partBox').hidden=!$('partOn').checked; if($('partOn').checked && !$('partA').value){ const t=activeTrack(); if(sel && t && sel.id===t.id && Math.abs(sel.b-sel.a)>0.05){ $('partA').value=fmt3(Math.min(sel.a,sel.b)); $('partB').value=fmt3(Math.max(sel.a,sel.b)); } } };
+$('partSel').onclick=()=>{ if(!sel || Math.abs(sel.b-sel.a)<0.05){ toast('Select a stretch on a track first, then tap Use the selection.'); return; } $('partA').value=fmt3(Math.min(sel.a,sel.b)); $('partB').value=fmt3(Math.max(sel.a,sel.b)); };
+const fmtTag=t=>{ const m=Math.floor(t/60), s=Math.floor(t%60); return m+'m'+String(s).padStart(2,'0')+'s'; };
+function partRange(){ if(!$('partOn').checked) return null;
+  const a=parseMasked($('partA').value,longTimes()), b=parseMasked($('partB').value,longTimes());
+  if(!isFinite(a)||!isFinite(b)) throw new Error('partmissing');
+  const A=Math.max(0,Math.min(a,b)), B=Math.min(projectLen(),Math.max(a,b)); if(B-A<0.5) throw new Error('partshort');
+  return {a:A,b:B,fade:Math.max(0,Math.min(5,+$('partFade').value||0))}; }
+function cutPart(buf,pt){ const sr=buf.sampleRate, ch=buf.numberOfChannels, i0=Math.min(buf.length-1,Math.round(pt.a*sr)), i1=Math.min(buf.length,Math.round(pt.b*sr)), n=Math.max(1,i1-i0);
+  const out=new AudioBuffer({length:n, numberOfChannels:ch, sampleRate:sr}), f=Math.min(Math.floor(n/2),Math.round(pt.fade*sr));
+  for(let c=0;c<ch;c++){ const o=out.getChannelData(c); o.set(buf.getChannelData(c).subarray(i0,i1)); for(let i=0;i<f;i++){ const g=Math.sin(Math.PI/2*i/f); o[i]*=g; o[n-1-i]*=g; } }
+  return out; }
 // ---------- send to Lyric Scroll: both apps share this site, so they can pass a song through on-device storage ----------
 function handoffDB(){ return new Promise((res,rej)=>{ if(!window.indexedDB){ rej(new Error('noidb')); return; } const r=indexedDB.open('mlss-handoff',1); r.onupgradeneeded=()=>{ if(!r.result.objectStoreNames.contains('box')) r.result.createObjectStore('box'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function handoffPut(key,val){ const d=await handoffDB(); await new Promise((res,rej)=>{ const tx=d.transaction('box','readwrite'); tx.objectStore('box').put(val,key); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); }); d.close(); }
@@ -3814,7 +3885,7 @@ function fieldVals(){ const o={}; PROJ_FIELDS.forEach(id=>{ const el=$(id); if(e
 function setFields(o){ PROJ_FIELDS.forEach(id=>{ const el=$(id); if(el && id in o){ if(el.type==='checkbox') el.checked=!!o[id]; else el.value=o[id]; } }); }
 const b64=u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode(...u8.subarray(i,i+0x8000)); return btoa(s); };
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-function projStatus(m, quiet){ $('projStatus').textContent=m; if(!quiet) toast(m); }
+function projStatus(m, quiet){ $('projStatus').textContent=m; if(!quiet && m) toast(m); }
 // ---------- one song title: names the project, the Title tag, and the export file ----------
 const autoFileName=t=>{ const b=(t||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); return b?b+'-mix':''; };
 let lastTitle='';
@@ -3856,8 +3927,11 @@ $('projSave').onclick=async()=>{
     zip.file('project.json', JSON.stringify(data));
     const blob=await zip.generateAsync({type:'blob',compression:'STORE'},m=>setProg($('projProg'),0.7+m.percent/400));
     await saveTo($('projSaveBtn'), projSlug()+'.mixdown.zip', blob);
-    projStatus('Project ready. Tap Save below to keep it.', true);
-  }catch(e){ projStatus('The project couldn’t be saved on this device.'); }
+    // Version 60.1: a phone that's too full saves an incomplete project file without saying so. Check the room first.
+    let low='';
+    try{ if(navigator.storage && navigator.storage.estimate){ const e=await navigator.storage.estimate(); const free=(e.quota||0)-(e.usage||0); if(e.quota && free < blob.size*2) low=` Warning: your phone looks low on space (this project is ${(blob.size/1048576).toFixed(0)} MB). If it's too full, the saved file can come out incomplete. Free up some space before tapping Save.`; } }catch(err){}
+    projStatus('Project ready. Tap Save below to keep it.'+low, !low);
+  }catch(e){ projStatus('The project couldn’t be saved on this device'+(e&&e.message?` (${e.message})`:'')+'. Your phone may be too full: free up some space and try again.'); }
   setProg($('projProg'),null); $('projSave').disabled=false;
 };
 function projectData(){ const used=new Set();
@@ -4063,8 +4137,8 @@ $('projOpen').onchange=async e=>{
   if(tracks.some(hasAudio) && !confirm('Open this project? Anything unsaved in the current one will be replaced.')) return;
   setProg($('projProg'),0.05); projStatus('Opening '+f.name+'…', true);
   try{
-    const zip=await JSZip.loadAsync(f);
-    if(!zip.file('project.json')){ setProg($('projProg'),null); projStatus('That zip has no project in it. If it’s stems, use Open stems zip under Tracks.'); return; }
+    let zip; try{ zip=await JSZip.loadAsync(f); }catch(err){ setProg($('projProg'),null); projStatus('That project file is incomplete or damaged, so it can’t be opened. This usually happens when the phone was too full while it saved. If you have an earlier copy, open that one.'); return; }
+    if(!zip.file('project.json')){ setProg($('projProg'),null); projStatus(/\.mixdown\.zip$/i.test(f.name) ? 'That project file is incomplete (its settings are missing). This usually happens when the phone was too full while it saved. If you have an earlier copy, open that one.' : 'That zip has no project in it. If it’s stems, use Open stems zip under Tracks.'); return; }
     const data=JSON.parse(await zip.file('project.json').async('string'));
     if(data.app!=='mixdown') throw new Error('notproj');
     moveOnFromRestore();
@@ -4134,7 +4208,8 @@ async function autosaveNow(){
     // drop audio no longer used by the session
     const keys=await asReq('src','readonly',st=>st.getAllKeys()); const keep=new Set(uids);
     const extra=(keys||[]).filter(k=>!keep.has(k)); if(extra.length){ await asReq('src','readwrite',st=>{ extra.forEach(k=>st.delete(k)); }); extra.forEach(k=>AS.written.delete(k)); }
-  }catch(e){ if(!AS.failedOnce){ AS.failedOnce=true; toast('Auto-save isn’t available here (storage may be full or blocked). Use Save project to keep your work.'); } }
+    AS.failedOnce=false;
+  }catch(e){ if(!AS.failedOnce){ AS.failedOnce=true; toast('Auto-save just failed (your phone may be full, or storage is blocked). Use Save project to keep your work, and free up some space.'); } }
   AS.saving=false;
 }
 // save a few seconds after any change, and right away when the app is hidden or closed
